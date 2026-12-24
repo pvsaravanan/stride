@@ -1,0 +1,5 @@
+{
+  "name": "stride",
+  "owner": { "name": "pvsaravanan" },
+  "plugins": [{ "name": "stride", "source": "./" }]
+}
