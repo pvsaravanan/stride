@@ -16,6 +16,6 @@ export type Snapshot = {
 
 declare module 'claude-code' {
   interface PluginState {
-    stride: { snapshot: Snapshot | null; isHidden: boolean }
+    stride: { snapshot: Snapshot | null; isHidden: boolean; isRounded: boolean }
   }
 }

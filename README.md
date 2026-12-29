@@ -24,7 +24,11 @@ Answer `y` to add the marketplace, then choose a scope.
 
 ## Use
 
-`/stride` shows or hides the bar. The choice is kept across sessions.
+`/stride` shows or hides the bar.
+
+`/stride:round` (or `/stride round`) switches between exact counts (`8,774`) and rounded ones (`8.77K`).
+
+Both choices are kept across sessions.
 
 The bar refreshes after each turn, `/compact` and `/clear`. Counting makes token-count requests, which run in the background so your turn does not wait for them. The bar is hidden when the terminal is very narrow.
 

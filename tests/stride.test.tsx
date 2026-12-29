@@ -1,6 +1,6 @@
 import { describe, expect, mock, test } from 'claude-code/testing'
 
-import { allot, compactionPoint, count, percentOf, toSnapshot } from '../hooks/format'
+import { allot, compactionPoint, count, percentOf, short, toSnapshot } from '../hooks/format'
 
 const row = (id: string, name: string, tokens: number, kind: string) => ({ id, name, tokens, kind, color: 'inactive', isDeferred: kind === 'deferred' })
 
@@ -61,6 +61,10 @@ describe('format', () => {
     expect(count(1_000_000)).toBe('1,000,000')
     expect(percentOf(100, 400_000)).toBe('<0.1%')
     expect(percentOf(10_312, 400_000)).toBe('2.6%')
+  })
+
+  test('rounded counts keep two decimals', () => {
+    expect([950, 8_774, 33_000, 130_867, 999_995, 1_000_000].map(short)).toEqual(['950', '8.77K', '33K', '130.87K', '1M', '1M'])
   })
 
   test('the override only lowers the compaction point', () => {
@@ -125,6 +129,18 @@ describe('band', () => {
     await settle()
     expect(store.isHidden).toBe(false)
     expect(await shown($, /12,916 of/)).toBe(true)
+  })
+
+  test('/stride:round and /stride round switch the counts', async ($, on) => {
+    const { store } = engine(on)
+    await start($)
+    await $.command.run({ command: 'stride:round', args: '' } as any)
+    expect(store.isRounded).toBe(true)
+    expect(await shown($, /12\.92K of 400K · compacts at 367K/)).toBe(true)
+    expect(await shown($, /system prompt 10\.31K 2\.6%/)).toBe(true)
+    await $.command.run({ command: 'stride', args: 'round' } as any)
+    expect(store.isRounded).toBe(false)
+    expect(await shown($, /12,916 of 400,000/)).toBe(true)
   })
 
   test('a session that hid it does not count', async ($, on) => {

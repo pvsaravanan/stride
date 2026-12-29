@@ -21,6 +21,14 @@ const COMPACT_MARGIN = 13_000
 
 export const count = (n: number): string => String(Math.round(n)).replace(/\B(?=(\d{3})+$)/g, ',')
 
+// 8774 is 8.77K, 33000 is 33K, 1000000 is 1M. Under a thousand stays exact.
+export function short(n: number): string {
+  if (n < 1000) return count(n)
+  const two = (value: number) => Math.round(value * 100) / 100
+  const thousands = two(n / 1000)
+  return thousands < 1000 ? `${thousands}K` : `${two(n / 1_000_000)}M`
+}
+
 export function percentOf(n: number, window: number): string {
   const p = (n / window) * 100
   if (p > 0 && p < 0.1) return '<0.1%'
