@@ -1,6 +1,6 @@
 {
   "name": "stride",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Context window bar above the prompt: exact token counts per category, counted like /context, with the auto-compaction point. /stride shows or hides it.",
   "types": "./types/index.d.ts",
   "author": {
